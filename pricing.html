@@ -1,71 +1,59 @@
 <!DOCTYPE html>
 <html>
-<head><title>DeepPascal-Uncensored - API Access</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<head><title>DeepPascal-Uncensored API</title>
 <style>
-* { box-sizing: border-box; }
-body { font-family: -apple-system, system-ui, sans-serif; max-width: 800px; margin: auto; padding: 20px; background: #0a0a0a; color: #e0e0e0; }
+body { font-family: system-ui; max-width: 800px; margin: auto; padding: 20px; background: #0a0a0a; color: #e0e0e0; }
 h1 { color: #00d4aa; }
 .card { background: #1a1a2e; border: 1px solid #333; border-radius: 12px; padding: 24px; margin: 16px 0; }
 .price { font-size: 28px; font-weight: bold; color: #00d4aa; }
 input, button { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #333; background: #2a2a3e; color: #e0e0e0; font-size: 16px; }
 button { background: #00d4aa; color: #000; font-weight: bold; cursor: pointer; border: none; }
-button:hover { background: #00e6b3; }
-.creator { text-align: center; color: #888; margin-top: 40px; font-size: 14px; }
+.creator { text-align: center; color: #888; margin-top: 40px; }
 </style></head>
 <body>
 <h1>🚀 DeepPascal-Uncensored API</h1>
-<p>Custom inference engine for DeepSeek-V4.1-Flash-1214-Uncensored (222B params)</p>
+<p>Custom engine for DeepSeek-V4.1-Flash-1214-Uncensored (222B) — 10-15 tok/s on 2× P100</p>
 <hr>
 <div class="card">
-    <h2>⚡ 10-15 tok/s on 2× P100 GPUs</h2>
+    <h2>💰 Pricing</h2>
     <p class="price">$0.50 USD / 1M tokens</p>
-    <p>No monthly fees. Pay only for what you use.</p>
+    <p>Pay-as-you-go. No monthly fees.</p>
 </div>
 <div class="card">
-    <h2>🔑 Get Your API Key</h2>
-    <form id="paymentForm">
-        <input type="email" id="email" placeholder="Your email address" required>
-        <input type="number" id="tokens" value="1000000" min="100000" step="100000">
-        <p style="text-align:center">
-            <span id="tokenDisplay">1,000,000</span> tokens = $<span id="priceDisplay">0.50</span> USD
-        </p>
-        <button type="submit">💳 Pay with Card (Stripe)</button>
+    <h2>🔑 Get API Key</h2>
+    <form id="pf">
+        <input type="email" id="em" placeholder="Your email" required>
+        <input type="number" id="tok" value="1000000" min="100000">
+        <p style="text-align:center"><span id="td">1,000,000</span> tokens = $<span id="pd">0.50</span></p>
+        <button type="submit">💳 Pay with Card</button>
     </form>
 </div>
 <div class="card" style="text-align:center">
-    <h2>❤️ Support the Creator</h2>
-    <p>This project is maintained by <strong>Konstantinos Konstantinou</strong> from Limassol, Cyprus.</p>
-    <a href="https://github.com/sponsors/Malakas244" style="display:inline-block;padding:12px 24px;background:#db61a2;color:white;border-radius:8px;text-decoration:none;margin:8px">Sponsor on GitHub</a>
-    <a href="https://ko-fi.com/konstantinos" style="display:inline-block;padding:12px 24px;background:#ff5e5b;color:white;border-radius:8px;text-decoration:none;margin:8px">☕ Buy me a coffee</a>
+    <h2>❤️ Support</h2>
+    <p><strong>Konstantinos Konstantinou</strong> — Limassol, Cyprus 🇨🇾</p>
+    <a href="https://github.com/sponsors/Malakas244" style="padding:12px 24px;background:#db61a2;color:white;border-radius:8px;text-decoration:none;display:inline-block;margin:4px">GitHub Sponsors</a>
+    <a href="https://ko-fi.com/konstantinos" style="padding:12px 24px;background:#ff5e5b;color:white;border-radius:8px;text-decoration:none;display:inline-block;margin:4px">Ko-fi</a>
 </div>
 <script>
-const stripePK = "pk_live_51SCw2yAfsNTnB5lRWD7vFCrbRWyJFnTDdR19er5wVGMEGUXPHe5HbquUxmr7tbEdfONwTfSMXNf5ajD882kEh0LP00dua6g5vA";
-document.getElementById("tokens").addEventListener("input", function() {
-    const t = parseInt(this.value) || 0;
-    document.getElementById("tokenDisplay").textContent = t.toLocaleString();
-    document.getElementById("priceDisplay").textContent = (t * 0.50 / 1000000).toFixed(2);
-});
-document.getElementById("paymentForm").addEventListener("submit", async function(e) {
+document.getElementById("tok").oninput = function() {
+    const t = parseInt(this.value)||0;
+    document.getElementById("td").textContent = t.toLocaleString();
+    document.getElementById("pd").textContent = (t*0.5/1000000).toFixed(2);
+};
+document.getElementById("pf").onsubmit = async function(e) {
     e.preventDefault();
     const btn = this.querySelector("button");
     btn.disabled = true; btn.textContent = "Processing...";
-    const resp = await fetch("/create-checkout", {
+    const r = await fetch("/create-checkout", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({email: document.getElementById("email").value, tokens: parseInt(document.getElementById("tokens").value)})
+        body: JSON.stringify({email: document.getElementById("em").value, tokens: parseInt(document.getElementById("tok").value)})
     });
-    const data = await resp.json();
-    if (data.checkout_url) {
-        window.location.href = data.checkout_url;
-    } else {
-        alert("Error: " + (data.error || "Unknown"));
-        btn.disabled = false; btn.textContent = "💳 Pay with Card (Stripe)";
-    }
-});
+    const d = await r.json();
+    if (d.checkout_url) window.location.href = d.checkout_url;
+    else { alert("Error: " + (d.error||"Unknown")); btn.disabled = false; btn.textContent = "💳 Pay with Card"; }
+};
 </script>
-<div class="creator">
-    Created by <strong>Konstantinos Konstantinou</strong> — Limassol, Cyprus 🇨🇾
-</div>
+<div class="creator">Created by Konstantinos Konstantinou — Limassol, Cyprus 🇨🇾</div>
 </body>
 </html>
