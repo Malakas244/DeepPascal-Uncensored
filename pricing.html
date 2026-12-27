@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head><title>DeepPascal-Uncensored - API Pricing</title>
+<style>
+body { font-family: system-ui; max-width: 800px; margin: auto; padding: 20px; }
+.card { border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin: 10px; }
+.price { font-size: 24px; font-weight: bold; color: #2563eb; }
+button { background: #2563eb; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+</style></head>
+<body>
+<h1>🚀 DeepPascal-Uncensored API</h1>
+<p>Created by <strong>Konstantinos Konstantinou</strong> — Limassol, Cyprus 🇨🇾</p>
+<hr>
+<h2>💰 Pricing</h2>
+<div class="card">
+    <h3>Pay-as-you-go</h3>
+    <p class="price">$0.50 / 1M tokens</p>
+    <p>No monthly fees. Pay only for what you use.</p>
+</div>
+<div class="card">
+    <h3>Get Your API Key</h3>
+    <form id="paymentForm">
+        <input type="email" id="email" placeholder="Your email" required style="width:100%;padding:8px;margin:5px 0">
+        <input type="number" id="tokens" value="1000000" min="100000" style="width:100%;padding:8px;margin:5px 0">
+        <p>Tokens: <span id="tokenDisplay">1,000,000</span> | Price: $<span id="priceDisplay">0.50</span></p>
+        <button type="submit">Get API Key — Pay with Card</button>
+    </form>
+</div>
+<script>
+document.getElementById('tokens').addEventListener('input', function() {
+    const tokens = parseInt(this.value) || 0;
+    document.getElementById('tokenDisplay').textContent = tokens.toLocaleString();
+    document.getElementById('priceDisplay').textContent = (tokens * 0.50 / 1000000).toFixed(2);
+});
+document.getElementById('paymentForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const resp = await fetch('/create-checkout', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({email: document.getElementById('email').value, tokens: parseInt(document.getElementById('tokens').value)})
+    });
+    const data = await resp.json();
+    alert('Your API Key: ' + data.api_key + '\n\nSave this key! You won\'t see it again.');
+});
+</script>
+<hr>
+<p>Questions? Contact: costas15434@gmail.com</p>
+</body>
+</html>
