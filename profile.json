@@ -1,0 +1,49 @@
+{
+  "tokenizer": "/path/to/tokenizer",
+  "model_name": "deepseek-v4.1-flash-1214-uncensored",
+  "family": "deepseek41",
+  "port": 8081,
+  "gpu": "0,1",
+  "exe": "./build/strata-dsv41",
+  "cwd": "./build",
+  "log": "./logs/strata-dsv41.log",
+  "args": [
+    "--model",
+    "{MODEL_PATH}",
+    "--engram",
+    "{ENGRAM_PATH}",
+    "--gpus",
+    "0,1",
+    "--max-context",
+    "8192",
+    "--vram-experts",
+    "0.8",
+    "--threads",
+    "on",
+    "--cpu-threads",
+    "60",
+    "--mmap-experts",
+    "auto"
+  ],
+  "env": {
+    "STRATA_KQ_EXPERT_SM60": "1",
+    "STRATA_HGEMM_SM60": "3",
+    "STRATA_PATTN_SM60": "1",
+    "STRATA_SELECT_SIMT": "3",
+    "STRATA_GR_Q8_SM60": "3",
+    "FNX_P100_DMA": "1",
+    "FNX_DMA_SPLIT": "2",
+    "FNX_PREFETCH": "1",
+    "FNX_EXPERT_RAM_GIB": "80",
+    "FNX_P100_ATTN_DEC": "1"
+  },
+  "aliases": [
+    "deepseek-v4.1-flash",
+    "deepseek-uncensored"
+  ],
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  }
+}
