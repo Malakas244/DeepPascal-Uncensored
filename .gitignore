@@ -1,0 +1,33 @@
+# DeepPascal-Uncensored
+# Created by Konstantinos Konstantinou - Limassol, Cyprus
+
+# Environment
+.env
+*.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Build
+build-p100/
+*.o
+*.a
+
+# Data
+*.db
+logs/
+data/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
